@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #191D2B;
+  --gold-accent: #D4AF37;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Luxury Metallic Gradient Text */
+.metallic-text {
+  background: linear-gradient(
+    to right, 
+    #bf953f, 
+    #fcf6ba, 
+    #b38728, 
+    #fbf5b7, 
+    #aa771c
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+}
