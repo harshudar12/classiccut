@@ -3,84 +3,82 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useModal } from '@/context/ModalContext';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export const Navbar = () => {
   const { openModal } = useModal();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const navLinks = ['Features', 'Testimonials', 'FAQ'];
 
   return (
     <>
       <motion.nav 
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-4 md:px-12 backdrop-blur-md bg-[#191D2B]/70 border-b border-white/5"
+        className="fixed top-0 left-0 right-0 z-[50] flex justify-between items-center px-6 py-6 md:px-12 transition-all duration-300"
       >
-        <div className="text-xl font-bold metallic-text tracking-tight cursor-pointer z-50 relative">
-          ClassicCut
+        <div className="absolute inset-0 pointer-events-none" />
+        
+        {/* LOGO: White Square, Black Text */}
+        <div className="z-50 flex items-center gap-2 cursor-pointer group">
+          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#191D2B] font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">
+            C
+          </div>
+          <span className="text-xl font-bold text-white tracking-tight">
+            ClassicCut
+          </span>
         </div>
 
-        {/* DESKTOP LINKS */}
-        <div className="hidden md:flex gap-8 text-sm font-medium text-slate-300">
-          <NavLink href="#">Features</NavLink>
-          <NavLink href="#">Testimonials</NavLink>
-          <NavLink href="#">Pricing</NavLink>
-        </div>
-
-        {/* DESKTOP CTA */}
-        <div className="hidden md:block">
+        {/* DESKTOP LINKS: Clean White Glass */}
+        <div className="hidden md:flex items-center gap-1 bg-white/5 backdrop-blur-md px-2 py-2 rounded-full border border-white/10 shadow-2xl">
+          {navLinks.map((link) => (
+            <NavLink key={link} href={`#${link.toLowerCase()}`}>{link}</NavLink>
+          ))}
+          <div className="w-[1px] h-4 bg-white/20 mx-2" />
+          {/* BUTTON: White, High Contrast */}
           <button 
             onClick={openModal}
-            className="px-5 py-2 bg-white/10 border border-white/10 rounded-full text-sm font-bold text-white hover:bg-[#D4AF37] hover:text-black hover:border-[#D4AF37] transition-all"
+            className="px-6 py-2 bg-white text-[#191D2B] text-sm font-bold rounded-full hover:bg-slate-200 transition-colors"
           >
             Get App
           </button>
         </div>
 
-        {/* MOBILE HAMBURGER */}
         <button 
-          onClick={toggleMenu}
-          className="md:hidden z-50 p-2 text-white hover:text-[#D4AF37] transition-colors relative"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="md:hidden z-50 w-10 h-10 flex items-center justify-center bg-white/10 rounded-full text-white backdrop-blur-sm border border-white/5"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </motion.nav>
 
-      {/* MOBILE FULLSCREEN MENU */}
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: "-100%" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "-100%" }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#191D2B] flex flex-col justify-center px-6"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="fixed inset-2 z-[60] bg-[#191D2B]/95 backdrop-blur-xl rounded-3xl border border-white/10 flex flex-col justify-center px-8 shadow-2xl overflow-hidden"
           >
-            {/* Background Decorations */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/10 blur-[100px] rounded-full pointer-events-none" />
-            
-            <div className="space-y-6">
-              <MobileNavLink onClick={toggleMenu} index={0}>Features</MobileNavLink>
-              <MobileNavLink onClick={toggleMenu} index={1}>Testimonials</MobileNavLink>
-              <MobileNavLink onClick={toggleMenu} index={2}>Pricing</MobileNavLink>
-              <MobileNavLink onClick={toggleMenu} index={3}>Support</MobileNavLink>
-            </div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mt-12 pt-12 border-t border-white/10"
-            >
+             <div className="space-y-6">
+              {navLinks.map((item) => (
+                 <div 
+                    key={item} 
+                    className="text-4xl font-bold text-white hover:text-slate-300 transition-colors cursor-pointer" 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                 >
+                    {item}
+                 </div>
+              ))}
+              <hr className="border-white/10 my-8"/>
               <button 
-                onClick={() => { toggleMenu(); openModal(); }}
-                className="w-full py-4 bg-[#D4AF37] text-black font-bold rounded-xl text-lg flex items-center justify-center gap-2"
+                onClick={() => { setIsMobileMenuOpen(false); openModal(); }} 
+                className="w-full py-5 bg-white text-[#191D2B] text-lg font-bold rounded-xl shadow-lg"
               >
-                Get Access Code <ArrowRight size={20} />
+                Get App Now
               </button>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -88,22 +86,8 @@ export const Navbar = () => {
   );
 };
 
-// Sub-components for cleaner code
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
-  <a href={href} className="hover:text-[#D4AF37] transition-colors relative group">
+  <a href={href} className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">
     {children}
-    <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4AF37] transition-all group-hover:w-full" />
   </a>
-);
-
-const MobileNavLink = ({ children, onClick, index }: any) => (
-  <motion.div
-    initial={{ x: -50, opacity: 0 }}
-    animate={{ x: 0, opacity: 1 }}
-    transition={{ delay: 0.1 * index }}
-  >
-    <button onClick={onClick} className="text-4xl font-bold text-slate-300 hover:text-white hover:pl-4 transition-all text-left w-full">
-      {children}
-    </button>
-  </motion.div>
 );

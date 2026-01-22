@@ -1,23 +1,18 @@
 'use client';
 
-// FIX: Import from the package we actually installed
 import { ReactLenis } from '@studio-freight/react-lenis'; 
 import { gsap } from 'gsap';
 import { useEffect, useRef } from 'react';
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const lenisRef = useRef<any>(null);
 
   useEffect(() => {
-    // 1. Update ScrollTrigger on Lenis scroll
     function update(time: number) {
       lenisRef.current?.lenis?.raf(time * 1000);
     }
-
-    // 2. Bind GSAP's tick to Lenis
     gsap.ticker.add(update);
-
-    // 3. Clean up
     return () => {
       gsap.ticker.remove(update);
     };
@@ -37,6 +32,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         touchMultiplier: 2,
       }}
     >
+       {/* @ts-expect-error: React 19 type mismatch with Lenis package */}
       {children}
     </ReactLenis>
   );

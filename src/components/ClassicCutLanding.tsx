@@ -3,201 +3,122 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useModal } from '@/context/ModalContext'; 
-import { ChakraWheel } from './ChakraWheel';
+import { useModal } from '@/context/ModalContext';
 import { PhoneMockup } from './ui/PhoneMockup';
 import { DashboardWidget } from './ui/DashboardWidget';
-import { 
-  Scissors, 
-  Calendar, 
-  Smartphone, 
-  TrendingUp, 
-  Users 
-} from 'lucide-react';
+import { ArrowRight, Scissors, Calendar, TrendingUp, Users } from 'lucide-react';
 
 export default function ClassicCutLanding() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const wheelRef = useRef<SVGSVGElement>(null);
-  const heroTextRef = useRef<HTMLHeadingElement>(null); 
-  
-  const { openModal } = useModal(); 
+  const { openModal } = useModal();
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    
+    if (!containerRef.current) return;
     const ctx = gsap.context(() => {
-      
-      // --- A. TEXT REVEAL ANIMATION (On Load) ---
-      gsap.fromTo(".hero-word", 
-        { y: 100, opacity: 0 },
-        { 
-          y: 0, 
-          opacity: 1, 
-          duration: 1, 
-          stagger: 0.1, 
-          ease: "power4.out", 
-          delay: 0.2 
-        }
+      gsap.fromTo(".hero-char", 
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: "power2.out" }
       );
-
-      // --- B. SCROLL ANIMATION LOGIC ---
-      const mm = gsap.matchMedia();
-
-      // 🖥️ DESKTOP (Min Width: 800px)
-      mm.add("(min-width: 800px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=400%",
-            pin: true,
-            scrub: 1, 
-          }
-        });
-
-        // 1. Wheel Constant Rotation
-        tl.to(wheelRef.current, { rotate: 360, ease: "none", duration: 4 }, 0);
-
-        // 2. Scene Transitions
-        // -> To Customer App
-        tl.to(wheelRef.current, { scale: 0.65, xPercent: -35, opacity: 0.8 }, 0.5);
-        tl.to(".section-hero", { yPercent: -100, opacity: 0 }, 0.5);
-        tl.fromTo(".section-customer", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.5);
-
-        // -> To Owner Dashboard
-        tl.to(wheelRef.current, { xPercent: 35 }, 1.5);
-        tl.to(".section-customer", { yPercent: -100, opacity: 0 }, 1.5);
-        tl.fromTo(".section-owner", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 1.5);
-
-        // -> To CTA
-        tl.to(wheelRef.current, { xPercent: 0, scale: 1.5, opacity: 0 }, 2.5);
-        tl.to(".section-owner", { yPercent: -100, opacity: 0 }, 2.5);
-        tl.fromTo(".section-cta", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 2.5);
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "+=500%",
+          pin: true,
+          scrub: 1,
+        }
       });
-
-      // 📱 MOBILE (Max Width: 799px)
-      mm.add("(max-width: 799px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=400%",
-            pin: true,
-            scrub: 0.5,
-          }
-        });
-
-        tl.to(wheelRef.current, { rotate: 360, ease: "none", duration: 4 }, 0);
-        tl.to(wheelRef.current, { opacity: 0.15, scale: 0.8 }, 0.2);
-
-        tl.to(".section-hero", { yPercent: -50, opacity: 0 }, 0.5);
-        tl.fromTo(".section-customer", { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.5);
-
-        tl.to(".section-customer", { yPercent: -50, opacity: 0 }, 1.5);
-        tl.fromTo(".section-owner", { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1 }, 1.5);
-
-        tl.to(".section-owner", { yPercent: -50, opacity: 0 }, 2.5);
-        tl.fromTo(".section-cta", { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1 }, 2.5);
-      });
-
+      tl.to(".hero-group", { opacity: 0, x: -50, filter: "blur(5px)", duration: 2 }, 0);
+      tl.fromTo(".section-customer", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 2 }, 0.5);
+      tl.to(".section-customer", { x: -50, opacity: 0, duration: 2 }, 2);
+      tl.fromTo(".section-owner", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 2 }, 2.5);
+      tl.to(".section-owner", { y: -50, opacity: 0, duration: 1.5 }, 4);
     }, containerRef);
-
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen overflow-hidden bg-[#191D2B] text-[#F8FAFC]">
+    <div ref={containerRef} id="landing-container" className="relative w-full h-screen overflow-hidden bg-[#191D2B]">
       
-      {/* --- FIXED BACKGROUND LAYER: THE WHEEL --- */}
-      <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
-        <div className="w-[90vw] h-[90vw] md:w-[45vw] md:h-[45vw]">
-          <ChakraWheel ref={wheelRef} />
-        </div>
+      {/* BACKGROUND */}
+      <div className="absolute inset-0 z-0">
+        <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-20 grayscale mix-blend-overlay">
+          <source src="https://cdn.coverr.co/videos/coverr-barber-spraying-water-on-hair-5517/1080p.mp4" type="video/mp4" />
+        </video>
+        {/* PURE DARK GRADIENT - No tint */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#191D2B] via-[#191D2B]/95 to-[#191D2B]/80" />
       </div>
 
-      {/* --- SCROLLABLE CONTENT LAYERS --- */}
-      
-      {/* 1. HERO SECTION */}
-      <section className="section-hero absolute inset-0 flex flex-col items-center justify-center text-center z-10 px-4 pointer-events-none">
-        
-        {/* BACKGROUND VIDEO LAYER */}
-        <div className="absolute inset-0 z-[-1] overflow-hidden">
-            <video 
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              className="w-full h-full object-cover opacity-20 grayscale"
-            >
-              <source src="https://cdn.coverr.co/videos/coverr-barber-spraying-water-on-hair-5517/1080p.mp4" type="video/mp4" />
-            </video>
-            {/* Gradient Overlay to fade video into dark background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#191D2B] via-[#191D2B]/90 to-[#191D2B]" />
-        </div>
+      {/* HERO */}
+      <section className="hero-group absolute inset-0 z-20 pointer-events-none container mx-auto px-6 h-full flex items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full h-full items-center">
+            
+            {/* LEFT: Text */}
+            <div className="flex flex-col justify-center items-start text-left pointer-events-auto pt-20 md:pt-0">
+                {/* Badge: Slate/White instead of Gold */}
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-300 text-sm font-bold uppercase tracking-widest mb-8">
+                     The New Standard
+                </div>
+                
+                {/* PURE WHITE TYPOGRAPHY */}
+                <h1 className="text-7xl md:text-9xl font-black tracking-tighter leading-[0.9] text-white">
+                {"CLASSIC".split('').map((char, i) => (
+                    <span key={i} className="hero-char inline-block">{char}</span>
+                ))}
+                <br />
+                {/* No Gold Text - All White for minimal look */}
+                {"CUT".split('').map((char, i) => (
+                    <span key={'cut'+i} className="hero-char inline-block">{char}</span>
+                ))}
+                </h1>
 
-        <div className="pointer-events-auto flex flex-col items-center relative z-10">
-            <h1 ref={heroTextRef} className="text-5xl md:text-8xl font-bold tracking-tighter mb-6 metallic-text overflow-hidden">
-                <span className="hero-word inline-block mr-2">Classic</span>
-                <span className="hero-word inline-block">Cut</span>
-            </h1>
-            <p className="text-lg md:text-2xl text-slate-400 max-w-xl font-light">
-                Powering the Next Generation of Smart Salons
-            </p>
-            <div className="mt-8 flex items-center gap-2 text-[#D4AF37] border border-[#D4AF37]/30 px-4 py-2 rounded-full text-sm bg-[#D4AF37]/5 backdrop-blur-md hover:bg-[#D4AF37]/10 transition-colors cursor-default">
-                <span className="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse"/>
-                0% Fees until December 2025
+                <p className="text-lg md:text-2xl text-slate-400 font-light mt-8 max-w-lg leading-relaxed">
+                    The operating system for <span className="text-white font-medium">elite</span> salons.
+                </p>
+                <div className="mt-12">
+                    {/* BUTTON: White with Black text */}
+                    <button onClick={openModal} className="px-8 py-4 bg-white hover:bg-slate-200 text-[#191D2B] font-bold rounded-full transition-all flex items-center gap-2 group shadow-xl shadow-white/5">
+                        Get Started <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+                    </button>
+                </div>
             </div>
+
+            <div className="hidden md:block h-full"></div>
         </div>
       </section>
 
-      {/* 2. CUSTOMER EXPERIENCE */}
-      <section className="section-customer absolute inset-0 flex items-center justify-center md:justify-between z-10 px-6 md:px-20 opacity-0 pointer-events-none">
-        <div className="hidden md:flex flex-1 justify-center pointer-events-auto transform scale-90 lg:scale-100">
+      {/* CUSTOMER */}
+      <section className="section-customer absolute inset-0 flex items-center justify-between px-6 md:px-20 opacity-0 pointer-events-none z-20">
+        <div className="hidden md:flex flex-1 justify-center pointer-events-auto scale-90 origin-left">
              <PhoneMockup />
         </div>
-        <div className="md:w-1/2 text-center md:text-right space-y-8 pointer-events-auto">
-          <h2 className="text-4xl md:text-6xl font-bold">Effortless<br/>Bookings</h2>
-          <div className="space-y-6 flex flex-col items-center md:items-end">
-            <FeatureRow icon={<Calendar />} text="Smart Scheduling" align="right" />
-            <FeatureRow icon={<Scissors />} text="Instant Reschedule" align="right" />
-            <FeatureRow icon={<Smartphone />} text="Cashless Payments" align="right" />
+        <div className="w-full md:w-1/2 text-right p-8 pointer-events-auto">
+          <div className="inline-block px-4 py-1 rounded-full border border-slate-500 text-slate-300 text-xs font-bold uppercase mb-4 tracking-widest">
+            For Guests
           </div>
-          <div className="md:hidden mt-8 p-4 bg-white/5 rounded-xl border border-white/10">
-            <p className="text-xs text-slate-400">Experience the App</p>
+          <h2 className="text-5xl md:text-7xl font-bold text-white mb-6">Precision<br/>Booking</h2>
+          <div className="space-y-4 flex flex-col items-end">
+            <FeatureRow icon={<Calendar />} text="No-Gap Scheduling" align="right" />
+            <FeatureRow icon={<Scissors />} text="Style Profiles" align="right" />
           </div>
         </div>
       </section>
 
-      {/* 3. OWNER DASHBOARD */}
-      <section className="section-owner absolute inset-0 flex items-center justify-center md:justify-between z-10 px-6 md:px-20 opacity-0 pointer-events-none">
-        <div className="md:w-1/2 text-center md:text-left space-y-8 pointer-events-auto">
-          <h2 className="text-4xl md:text-6xl font-bold">Total<br/>Control</h2>
-          <div className="space-y-6 flex flex-col items-center md:items-start">
-            <FeatureRow icon={<TrendingUp />} text="+140% Revenue Growth" align="left" />
-            <FeatureRow icon={<Users />} text="Staff Performance Tracking" align="left" />
+      {/* OWNER */}
+      <section className="section-owner absolute inset-0 flex items-center justify-between px-6 md:px-20 opacity-0 pointer-events-none z-20">
+        <div className="w-full md:w-1/2 text-left p-8 pointer-events-auto">
+           <div className="inline-block px-4 py-1 rounded-full border border-slate-500 text-slate-300 text-xs font-bold uppercase mb-4 tracking-widest">
+            For Owners
+          </div>
+          <h2 className="text-5xl md:text-7xl font-bold text-white mb-6">Sharper<br/>Insights</h2>
+          <div className="space-y-4 flex flex-col items-start">
+            <FeatureRow icon={<TrendingUp />} text="Real-time Analytics" align="left" />
+            <FeatureRow icon={<Users />} text="Staff Commissioning" align="left" />
           </div>
         </div>
-        <div className="hidden md:flex flex-1 justify-center pointer-events-auto transform scale-90 lg:scale-100">
+        <div className="hidden md:flex flex-1 justify-center pointer-events-auto scale-90 origin-right">
             <DashboardWidget />
-        </div>
-      </section>
-
-      {/* 4. FINAL CTA */}
-      <section className="section-cta absolute inset-0 flex flex-col items-center justify-center z-10 px-4 opacity-0 pointer-events-none">
-        <div className="pointer-events-auto flex flex-col items-center w-full">
-            <h2 className="text-5xl md:text-7xl font-bold mb-8 text-center">Ready to Scale?</h2>
-            <div className="flex flex-col md:flex-row gap-4 w-full max-w-lg">
-            <button 
-                onClick={openModal} 
-                className="flex-1 h-14 bg-[#D4AF37] text-black font-bold rounded-lg hover:scale-105 transition-transform shadow-[0_0_20px_rgba(212,175,55,0.3)]"
-            >
-                Download Salon App
-            </button>
-            <button className="flex-1 h-14 border border-slate-600 text-white font-bold rounded-lg hover:bg-white/10 transition-colors">
-                Download Customer App
-            </button>
-            </div>
-            <p className="mt-8 text-sm text-slate-500">Trusted by 5,000+ brands in India</p>
         </div>
       </section>
 
@@ -205,11 +126,11 @@ export default function ClassicCutLanding() {
   );
 }
 
-// Helper UI Component for features
+// Icons are now pure white, no gold
 const FeatureRow = ({ icon, text, align }: { icon: React.ReactNode, text: string, align: 'left' | 'right' }) => (
-  <div className={`flex items-center gap-4 text-xl text-slate-300 ${align === 'right' ? 'flex-row-reverse md:flex-row md:justify-end' : 'justify-start'}`}>
-    {align === 'left' && <span className="text-[#D4AF37]">{icon}</span>}
-    {text}
-    {align === 'right' && <span className="text-[#D4AF37]">{icon}</span>}
+  <div className={`flex items-center gap-4 text-xl md:text-2xl font-light text-slate-200 ${align === 'right' ? 'flex-row-reverse md:flex-row md:justify-end' : 'justify-start'}`}>
+    {align === 'left' && <span className="text-white">{icon}</span>}
+    <span>{text}</span>
+    {align === 'right' && <span className="text-white">{icon}</span>}
   </div>
 );

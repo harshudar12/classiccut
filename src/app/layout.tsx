@@ -5,20 +5,13 @@ import { Navbar } from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
 import { ModalProvider } from "@/context/ModalContext";
 import { BookingModal } from "@/components/BookingModal";
+import { GlobalScissor } from "@/components/GlobalScissor"; 
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "ClassicCut | The OS for Modern Salons",
-  description: "Join 5,000+ top-tier salons using ClassicCut to automate bookings, payments, and staff management.",
-  icons: {
-    icon: '/favicon.ico', // You can replace this file in /public folder later
-  },
-  openGraph: {
-    title: "ClassicCut | Smart Salon Ecosystem",
-    description: "Upgrade your salon business today.",
-    type: "website",
-  }
+  description: "Join 5,000+ top-tier salons using ClassicCut.",
 };
 
 export default function RootLayout({
@@ -30,11 +23,23 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ModalProvider>
+          
+          {/* --- FIXED UI LAYER (MUST BE OUTSIDE SMOOTH SCROLL) --- */}
+          {/* These elements stay pinned to the screen/viewport */}
+          
+          <GlobalScissor />  {/* Z-Index: 50 (Overlay) */}
+          
+          <Navbar />         {/* Z-Index: 50 (Navigation) */}
+          
+          <BookingModal />   {/* Z-Index: 70 (Popup) */}
+
+
+          {/* --- SCROLLABLE CONTENT LAYER --- */}
+          {/* Only the page content should be smoothed */}
           <SmoothScroll>
-            <Navbar />
-            <BookingModal />
             {children}
           </SmoothScroll>
+
         </ModalProvider>
       </body>
     </html>

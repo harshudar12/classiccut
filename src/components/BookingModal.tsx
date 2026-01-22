@@ -1,13 +1,11 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check } from 'lucide-react';
+import { X, Sparkles, Smartphone } from 'lucide-react';
 import { useModal } from '@/context/ModalContext';
-import { useState } from 'react';
 
 export const BookingModal = () => {
   const { isOpen, closeModal } = useModal();
-  const [step, setStep] = useState(1);
 
   // Close on Escape key
   if (typeof window !== 'undefined') {
@@ -20,21 +18,21 @@ export const BookingModal = () => {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* 1. Backdrop Blur */}
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-black/60 backdrop-blur-md z-[60]"
+            className="fixed inset-0 bg-[#191D2B]/80 backdrop-blur-md z-[60]"
           />
 
-          {/* 2. The Modal Card */}
+          {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[#191D2B] border border-white/10 rounded-3xl p-8 z-[70] shadow-2xl"
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[#191D2B] border border-[#D4AF37]/30 rounded-[2rem] p-8 z-[70] shadow-[0_0_50px_rgba(212,175,55,0.2)]"
           >
             <button 
               onClick={closeModal}
@@ -43,47 +41,31 @@ export const BookingModal = () => {
               <X size={20} />
             </button>
 
-            {step === 1 ? (
-              <div className="space-y-6">
+            <div className="text-center space-y-6 py-4">
+                {/* Icon */}
+                <div className="w-20 h-20 bg-gradient-to-br from-[#D4AF37] to-[#aa771c] rounded-3xl flex items-center justify-center mx-auto shadow-lg shadow-[#D4AF37]/30 relative">
+                    <Smartphone size={40} className="text-black" />
+                    <Sparkles size={24} className="absolute -top-2 -right-2 text-white animate-pulse" />
+                </div>
+                
+                {/* Text */}
                 <div>
-                    <h2 className="text-2xl font-bold text-white mb-2">Join the Elite</h2>
-                    <p className="text-slate-400 text-sm">Get early access to the Salon Owner Operating System.</p>
+                    <h2 className="text-3xl font-black text-white mb-3 metallic-text">Coming Soon</h2>
+                    <p className="text-slate-300 leading-relaxed">
+                        We are putting the final polish on the ClassicCut experience. The app will be available on iOS & Android shortly.
+                    </p>
                 </div>
 
-                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setStep(2); }}>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Brand Name</label>
-                    <input type="text" placeholder="e.g. The Royal Barber" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors" required />
-                  </div>
-                  
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Phone Number</label>
-                    <input type="tel" placeholder="+91 98765 43210" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors" required />
-                  </div>
-
-                  <button type="submit" className="w-full bg-[#D4AF37] text-black font-bold py-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-transform shadow-lg shadow-[#D4AF37]/20">
-                    Get Access Code
-                  </button>
-                </form>
-
-                <p className="text-xs text-center text-slate-500">
-                    No credit card required. Invite only.
-                </p>
-              </div>
-            ) : (
-              <div className="text-center py-8 space-y-4">
-                <div className="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Check size={32} />
-                </div>
-                <h3 className="text-xl font-bold text-white">You're on the list.</h3>
-                <p className="text-slate-400 text-sm">
-                    Our concierge team will WhatsApp you your personal access code within 2 hours.
-                </p>
-                <button onClick={closeModal} className="text-sm text-[#D4AF37] hover:underline">
-                    Close Window
+                {/* Notification Button */}
+                <button 
+                    onClick={closeModal}
+                    className="w-full py-4 bg-[#D4AF37] text-black font-bold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
+                >
+                    Notify Me When Live
                 </button>
-              </div>
-            )}
+                
+                <p className="text-xs text-slate-500">Join the waitlist of 5,000+ salons.</p>
+            </div>
           </motion.div>
         </>
       )}

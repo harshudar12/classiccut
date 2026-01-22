@@ -9,7 +9,7 @@ export const WhyChooseUs = () => {
         <div className="mb-16 text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 metallic-text">Why Top Brands Choose Us</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            We don't just build software. We build the infrastructure for luxury grooming.
+            We don&apos;t just build software. We build the infrastructure for luxury grooming.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export const WhyChooseUs = () => {
              className="md:col-span-2 p-8 rounded-3xl bg-gradient-to-br from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20"
           >
             <Trophy className="w-10 h-10 text-[#D4AF37] mb-6" />
-            <h3 className="text-2xl font-bold mb-4">The "Gold Standard" Support</h3>
+            <h3 className="text-2xl font-bold mb-4">The &quot;Gold Standard&quot; Support</h3>
             <p className="text-slate-300">
               Every partner gets a dedicated account manager. We migrate your data, train your staff, and configure your hardware—free of charge.
             </p>

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, Mail, Phone, MapPin } from 'lucide-react';
 
+// ... (Keep the FAQS array as is) ...
 const FAQS = [
   {
     question: "How does the '0% Fees' offer work?",
@@ -100,12 +101,19 @@ export const FAQSection = () => {
   );
 };
 
-const ContactCard = ({ icon, title, lines }: any) => (
+// FIX: Added explicit interface to remove 'any'
+interface ContactCardProps {
+  icon: React.ReactNode;
+  title: string;
+  lines: string[];
+}
+
+const ContactCard = ({ icon, title, lines }: ContactCardProps) => (
   <div className="flex items-start gap-4 p-4 rounded-xl border border-white/5 hover:border-[#D4AF37]/30 transition-colors bg-[#0f111a]">
     <div className="mt-1">{icon}</div>
     <div>
       <h4 className="font-bold text-white mb-1">{title}</h4>
-      {lines.map((line: string, i: number) => (
+      {lines.map((line, i) => (
         <p key={i} className="text-sm text-slate-400">{line}</p>
       ))}
     </div>

@@ -1,6 +1,9 @@
 import ClassicCutLanding from '@/components/ClassicCutLanding';
-import { ServicesSection } from '@/components/ServicesSection'; // New
-import { WhyChooseUs } from '@/components/WhyChooseUs';       // New
+import { ServicesSection } from '@/components/ServicesSection';
+import { ProductVideo } from '@/components/ProductVideo';
+import { WhyChooseUs } from '@/components/WhyChooseUs';
+import { Testimonials } from '@/components/Testimonials';
+// Removed Pricing import
 import { FAQSection } from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 
@@ -8,23 +11,30 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#191D2B]">
       
-      {/* 1. The Cinematic Scroll Story (Pinned) */}
+      {/* 1. Hero & Scissor Story (Pinned Scroll) */}
       <ClassicCutLanding />
       
-      {/* 2. The Brand Story (Standard Scroll) */}
-      {/* We use relative positioning and a high z-index to ensure these sit ON TOP of any previous elements */}
+      {/* 2. Standard Scroll Sections */}
       <div className="relative z-30 bg-[#191D2B]">
         
-        {/* "Who Are We" & Product Deep Dive */}
+        {/* Product Demo */}
+        <ProductVideo />
+        
+        {/* Deep Dive */}
         <ServicesSection />
         
-        {/* "Why Choose Us" Grid */}
+        {/* Social Proof */}
+        <Testimonials />
+        
+        {/* Trust Signals */}
         <WhyChooseUs />
         
-        {/* FAQ */}
+        {/* Removed Pricing Section */}
+        
+        {/* Support & FAQ */}
         <FAQSection /> 
         
-        {/* Footer */}
+        {/* Final Links */}
         <Footer />
         
       </div>
