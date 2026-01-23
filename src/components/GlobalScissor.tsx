@@ -20,7 +20,7 @@ export const GlobalScissor = () => {
       // 1. INITIAL POSITION: Force Right Side (75%)
       gsap.set(scissorRef.current, { 
         top: "35%", 
-        left: "75%", // <--- CRITICAL FIX: Starts on the right
+        left: "50%", // <--- CRITICAL FIX: Starts on the right
         xPercent: -50, 
         yPercent: -50,
         scale: 1, 
